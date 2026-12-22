@@ -78,6 +78,7 @@ basecamp-axi timesheet delete 1069480283 --confirm                # permanent; d
 basecamp-axi hill view --in 48189809                              # tracked todolists at 0-100
 basecamp-axi hill update --dot "Design=60" --note "Over the hill" --in 48189809
 basecamp-axi hill updates --in 48189809                           # past progress updates
+basecamp-axi show 10170015169                                     # bare id, no project needed
 basecamp-axi url parse "https://3.basecamp.com/.../buckets/48189809/todos/10170015169"
 basecamp-axi recording archive 10295117789 --in 48618032            # dry run: shows what would change
 basecamp-axi recording archive 10295117789 --in 48618032 --confirm  # applies it
@@ -91,7 +92,7 @@ Most commands need a project. Resolution order:
 2. `BASECAMP_PROJECT` environment variable
 3. `project_id` in the nearest `.basecamp/config.json` walking up from the working directory
 
-Cross-project commands need no scope: `project list`, `report`, `timesheet report`, `search`, `people` (without `--in`), `url parse`.
+Cross-project commands need no scope: `project list`, `report`, `timesheet report`, `search`, `people` (without `--in`), `show`, `url parse`.
 
 ### Commands
 
@@ -112,6 +113,7 @@ Cross-project commands need no scope: `project list`, `report`, `timesheet repor
 | `timesheet` | list, report, view, create, update, delete (requires `--confirm`)      |
 | `hill`      | view, track, untrack, update (move dots, post a progress update), updates |
 | `recording` | list by type and status; trash, archive, restore (require `--confirm`) |
+| `show`      | open any recording by bare id: type, project, parent, body, next command |
 | `url`       | parse a Basecamp link into project, recording, and comment ids         |
 | `setup`     | install agent session hooks                                            |
 | `update`    | built-in self-update inherited from `axi-sdk-js`                       |

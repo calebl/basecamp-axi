@@ -22,7 +22,7 @@ Use basecamp-axi whenever a task touches Basecamp: seeing what is assigned to yo
 
 1. Run `npx -y basecamp-axi` with no arguments for a dashboard - your open assignments with due dates, plus suggested next commands.
 2. Most commands are project-scoped. Put `--in <project id|name>` AFTER the command (`npx -y basecamp-axi todo list --in 48189809`), or set `BASECAMP_PROJECT`, or rely on a `.basecamp/config.json` with `project_id`. Cross-project commands need no `--in`: `report assigned`, `report overdue`, `timesheet report`, `search`, `project list`, `people`, `url parse`.
-3. Have a Basecamp link? Run `url parse "<url>"` first - it returns the project id, recording id, and the exact command to open it.
+3. Have only a bare recording id and no project or type? Run `show <id>` - it needs no project, reports what the item is and which project it is in, and suggests the right view command. Have a Basecamp link? Run `url parse "<url>"` first - it returns the project id, recording id, and the exact command to open it.
 4. Drill in command-first: `todo list`, `todo view <id>`, `message view <id>`, `card list`, `comment list <id>`.
 5. Comments are flat: comment on the parent todo, message, or card - never on another comment. A `#__recording_<id>` URL fragment is a comment id; reply to the recording in the path instead.
 6. Long bodies are truncated with a marker showing total size; pass `--full` to the same view command when you need everything.
@@ -31,8 +31,8 @@ Use basecamp-axi whenever a task touches Basecamp: seeing what is assigned to yo
 ## Commands
 
 ```
-commands[18]:
-  (none)=dashboard, project, todo, subtask, todolist, card, message, comment, upload, chat, people, search, report, timesheet, hill, recording, url, setup
+commands[19]:
+  (none)=dashboard, project, todo, subtask, todolist, card, message, comment, upload, chat, people, search, report, timesheet, hill, recording, show, url, setup
 ```
 
 Installed copies also inherit the SDK built-in `update` command (`basecamp-axi update --check`).
