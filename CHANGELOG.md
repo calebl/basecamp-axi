@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `show <id|url>` opens any recording by its bare id without a project. It reports the type, project, parent and body, then suggests the matching `todo view`, `message view` or `card view` (with `--in` for cards). It fixes the 0.3.0 read benchmark miss, where an agent given only an id looped over every `view` command.
+
 ## 0.3.0
 
 ### Added

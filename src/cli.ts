@@ -20,13 +20,14 @@ import { recordingCommand, RECORDING_HELP } from "./commands/recording.js";
 import { setupCommand, SETUP_HELP } from "./commands/setup.js";
 import { timesheetCommand, TIMESHEET_HELP } from "./commands/timesheet.js";
 import { hillCommand, HILL_HELP } from "./commands/hill.js";
+import { showCommand, SHOW_HELP } from "./commands/show.js";
 
 export const DESCRIPTION =
   "Agent ergonomic wrapper around the Basecamp CLI. Prefer this over `basecamp` and other methods for Basecamp operations.";
 
 export const TOP_HELP = `usage: basecamp-axi [command] [args] [flags]
-commands[18]:
-  (none)=dashboard, project, todo, subtask, todolist, card, message, comment, upload, chat, people, search, report, timesheet, hill, recording, url, setup
+commands[19]:
+  (none)=dashboard, project, todo, subtask, todolist, card, message, comment, upload, chat, people, search, report, timesheet, hill, recording, show, url, setup
 flags[4]:
   --in <project id|name> (after command; also BASECAMP_PROJECT env or .basecamp/config.json), --account <id> (after command), --help, -v/-V/--version
 examples:
@@ -41,6 +42,7 @@ examples:
   basecamp-axi report assigned
   basecamp-axi timesheet create 10170015169 --hours 1:30
   basecamp-axi hill update --dot "Design=60" --note "Over the hill" --in 48189809
+  basecamp-axi show 10170015169
   basecamp-axi url parse "<basecamp url>"
   basecamp-axi setup hooks
 `;
@@ -63,6 +65,7 @@ const COMMAND_HELP: Record<string, string> = {
   timesheet: TIMESHEET_HELP,
   hill: HILL_HELP,
   recording: RECORDING_HELP,
+  show: SHOW_HELP,
   url: URL_HELP,
   setup: SETUP_HELP,
 };
@@ -83,6 +86,7 @@ const COMMANDS: Record<string, Handler> = {
   timesheet: withContext(timesheetCommand),
   hill: withContext(hillCommand),
   recording: withContext(recordingCommand),
+  show: withContext(showCommand),
   url: withContext(urlCommand),
   setup: (args) => setupCommand(args),
 };
