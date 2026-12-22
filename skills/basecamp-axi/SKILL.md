@@ -1,6 +1,6 @@
 ---
 name: basecamp-axi
-description: "Operate Basecamp through the basecamp-axi CLI - projects, todos and their subtasks, todolists, cards (kanban), messages, comments, file uploads to Docs & Files, campfire chat, people, search, cross-project reports, timesheet entries, hill charts, archiving or trashing recordings, and URL parsing. Use whenever a task touches Basecamp: checking what is assigned to you, listing or creating todos, creating subtasks, completing or reassigning work, reading or replying to messages and comments, moving cards, uploading files, posting to chat, logging or correcting time, moving hill chart dots and posting progress updates, or resolving a Basecamp link."
+description: "Operate Basecamp through the basecamp-axi CLI - projects, todos and their subtasks, todolists, cards (kanban), messages, comments, file uploads to Docs & Files, campfire chat, check-ins, people, search, cross-project reports, timesheet entries, hill charts, archiving or trashing recordings, and URL parsing. Use whenever a task touches Basecamp: checking what is assigned to you, listing or creating todos, creating subtasks, completing or reassigning work, reading or replying to messages and comments, moving cards, uploading files, posting to chat, reading check-in questions and posting check-in answers, logging or correcting time, moving hill chart dots and posting progress updates, or resolving a Basecamp link."
 user-invocable: false
 ---
 
@@ -31,8 +31,8 @@ Use basecamp-axi whenever a task touches Basecamp: seeing what is assigned to yo
 ## Commands
 
 ```
-commands[19]:
-  (none)=dashboard, project, todo, subtask, todolist, card, message, comment, upload, chat, people, search, report, timesheet, hill, recording, show, url, setup
+commands[20]:
+  (none)=dashboard, project, todo, subtask, todolist, card, message, comment, upload, chat, checkin, people, search, report, timesheet, hill, recording, show, url, setup
 ```
 
 Installed copies also inherit the SDK built-in `update` command (`basecamp-axi update --check`).

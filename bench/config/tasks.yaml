@@ -337,8 +337,6 @@ tasks:
       subtask: Send invites
       still_open: ["Book venue", "Order cake", "Hire DJ"]
 
-  # basecamp-axi has no check-in command yet, so the axi condition fails this
-  # task until one ships; the row measures that gap.
   checkin_answer:
     suite: write
     category: write
