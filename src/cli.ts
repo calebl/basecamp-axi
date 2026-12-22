@@ -38,6 +38,7 @@ examples:
   basecamp-axi todo create "Ship it" --in 48189809 --to me --due tomorrow
   basecamp-axi comment create 10170015169 "Done in abc123" --in 48189809
   basecamp-axi subtask create 10170015169 "Book venue" "Send invites"
+  basecamp-axi subtask done 10170099001
   basecamp-axi upload ./site-plan.pdf --in 48189809
   basecamp-axi report assigned
   basecamp-axi timesheet create 10170015169 --hours 1:30
