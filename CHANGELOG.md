@@ -5,6 +5,7 @@
 ### Added
 
 - `show <id|url>` opens any recording by its bare id without a project. It reports the type, project, parent and body, then suggests the matching `todo view`, `message view` or `card view` (with `--in` for cards). It fixes the 0.3.0 read benchmark miss, where an agent given only an id looped over every `view` command.
+- `subtask list|done|reopen`. `list` shows a to-do's or card's checklist items with ids and status; `done` and `reopen` change existing subtasks, skip ones already in the requested state, and fail with `TRASHED` before any write if a subtask is in the trash.
 
 ## 0.3.0
 

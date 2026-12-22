@@ -57,6 +57,8 @@ basecamp-axi todo view 10170015169                    # description preview; --f
 basecamp-axi todo create "Ship it" --in 48189809 --to me --due tomorrow
 basecamp-axi todo done 10170015169                    # idempotent
 basecamp-axi subtask create 10170015169 "Book venue" "Order cake"   # several titles in one call
+basecamp-axi subtask list 10170015169                             # ids and status of the checklist items
+basecamp-axi subtask done 10170099001                             # complete one (or several ids)
 basecamp-axi todolist list --in 48189809
 basecamp-axi card list --in 44361766 --column Triage
 basecamp-axi card move 10247705680 --to Done --card-table 9407211666 --in 44361766
@@ -100,7 +102,7 @@ Cross-project commands need no scope: `project list`, `report`, `timesheet repor
 | ----------- | ---------------------------------------------------------------------- |
 | `project`   | list, view                                                             |
 | `todo`      | list, view, create, done, reopen, assign, unassign                     |
-| `subtask`   | create checklist items under a todo or card (several titles per call)  |
+| `subtask`   | list, create (several titles per call), complete and reopen checklist items under a todo or card |
 | `todolist`  | list, create                                                           |
 | `card`      | list, columns, view, create, update, move                              |
 | `message`   | list, view, create                                                     |

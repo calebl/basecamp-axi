@@ -112,13 +112,61 @@ test("subtask create reports --assignees as unknown without suggesting --to", ()
   assert.doesNotMatch(stdout, /--to/);
 });
 
-test("subtask rejects removed management subcommands before any call", () => {
-  for (const subcommand of ["list", "done", "reopen"]) {
-    const { stdout, status, calls } = run(["subtask", subcommand, "123"], {});
-    assert.equal(status, 2);
-    assert.equal(calls.length, 0);
-    assert.match(stdout, /valid subcommands for `subtask`: create/);
-  }
+const openSubtask = { ok: true, data: { id: 456, title: "Book venue", completed: false, status: "active", bucket: { id: 99 } } };
+const doneSubtask = { ok: true, data: { id: 456, title: "Book venue", completed: true, status: "active", bucket: { id: 99 } } };
+
+test("subtask done completes an open subtask after reading it", () => {
+  const { stdout, status, calls } = run(["subtask", "done", "456"], {
+    "subtasks show": openSubtask,
+    "subtasks complete": { ok: true, data: {} },
+  });
+  assert.equal(status, 0);
+  assert.deepEqual(verbs(calls), ["subtasks show", "subtasks complete"]);
+  assert.deepEqual(calls[1]!.slice(0, 3), ["subtasks", "complete", "456"]);
+  assert.match(stdout, /456,Book venue,completed/);
+});
+
+test("subtask done on an already completed subtask is a no-op without a write", () => {
+  const { stdout, status, calls } = run(["subtask", "done", "456"], { "subtasks show": doneSubtask });
+  assert.equal(status, 0);
+  assert.deepEqual(verbs(calls), ["subtasks show"]);
+  assert.match(stdout, /already done \(no-op\)/);
+});
+
+test("subtask done on a trashed subtask fails with TRASHED before any write", () => {
+  const trashed = { ok: true, data: { ...openSubtask.data, status: "trashed" } };
+  const { stdout, status, calls } = run(["subtask", "done", "456", "457"], { "subtasks show": trashed });
+  assert.equal(status, 1);
+  assert.ok(!verbs(calls).includes("subtasks complete"));
+  assert.match(stdout, /Subtask 456 is in the trash/);
+  assert.match(stdout, /TRASHED/);
+});
+
+test("subtask reopen reopens a completed subtask", () => {
+  const { stdout, status, calls } = run(["subtask", "reopen", "456"], {
+    "subtasks show": doneSubtask,
+    "subtasks uncomplete": { ok: true, data: {} },
+  });
+  assert.equal(status, 0);
+  assert.deepEqual(calls[1]!.slice(0, 3), ["subtasks", "uncomplete", "456"]);
+  assert.match(stdout, /reopened/);
+});
+
+test("subtask list shows ids, titles and status", () => {
+  const { stdout, status, calls } = run(["subtask", "list", "123"], {
+    "subtasks list": { ok: true, data: [{ id: 456, title: "Book venue", completed: true }, { id: 457, title: "Send invites", completed: false }] },
+  });
+  assert.equal(status, 0);
+  assert.deepEqual(calls[0]!.slice(0, 3), ["subtasks", "list", "123"]);
+  assert.match(stdout, /456,Book venue,done/);
+  assert.match(stdout, /457,Send invites,open/);
+});
+
+test("subtask rejects unknown subcommands before any call", () => {
+  const { stdout, status, calls } = run(["subtask", "delete", "123"], {});
+  assert.equal(status, 2);
+  assert.equal(calls.length, 0);
+  assert.match(stdout, /valid subcommands for `subtask`: list, create, done, reopen/);
 });
 
 test("todo create rejects the removed --subtask alias before any call", () => {
