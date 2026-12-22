@@ -73,6 +73,8 @@ basecamp-axi people list --in 48189809 --fields email,sgid
 basecamp-axi search "pull sheet"
 basecamp-axi report assigned                          # cross-project
 basecamp-axi report overdue
+basecamp-axi checkin reminders                                         # questions you are due to answer
+basecamp-axi checkin answer 10170015169 "Wired up export" --in 48189809
 basecamp-axi timesheet list --in 48189809                         # project entries with total hours
 basecamp-axi timesheet create 10170015169 --hours 1:30 --description "Review"
 basecamp-axi timesheet update 1069480283 --hours 2.5              # no-op when nothing changes
@@ -109,6 +111,7 @@ Cross-project commands need no scope: `project list`, `report`, `timesheet repor
 | `comment`   | list, create (flat: always on the parent recording; `--attach <file>`) |
 | `upload`    | upload one file to the project's Docs & Files root                     |
 | `chat`      | list, messages, post                                                   |
+| `checkin`   | questions, reminders, view, answers, answer, update                    |
 | `people`    | list, view, me                                                         |
 | `search`    | full-text search across the account                                    |
 | `report`    | assigned, overdue (cross-project)                                      |
@@ -125,7 +128,7 @@ Cross-project commands need no scope: `project list`, `report`, `timesheet repor
 - **TOON output** on stdout, errors included; stderr carries nothing an agent needs.
 - **Truncation**: descriptions and bodies are clipped (800 to 1500 chars) with the total size shown; `--full` on the same view command returns everything.
 - **Totals**: lists print `count: N of T total` when the underlying CLI reports a total, plus a hint to fetch the rest.
-- **Idempotent**: `todo done` on a completed todo reports `already done (no-op)` and exits 0; the same holds for `recording trash|archive|restore`, `hill track|untrack`, `timesheet update` with values that already match, and `hill update` that moves dots to where they already are (without a note).
+- **Idempotent**: `todo done` on a completed todo reports `already done (no-op)` and exits 0; the same holds for `recording trash|archive|restore`, `hill track|untrack`, `timesheet update` with values that already match, and `hill update` that moves dots to where they already are (without a note). `checkin answer` refuses to post a second answer for the same question and day (use `checkin update`, or `--again`).
 - **Confirmation gate**: trash, archive, restore, and `timesheet delete <entry id|url>` (one permanent deletion) need `--confirm`. Without it they are a dry run.
 - **Trashed items**: completing or reopening a trashed to-do, adding its subtasks, updating or moving a trashed card, and commenting on a trashed item fail with a `TRASHED` error instead of silently succeeding or restoring it. Restore the item only when the user asks.
 - **Strict flags**: unknown flags and extra positionals exit 2 with the list of valid flags. `--json`, `--md`, and `--jq` are rejected with a hint since output is always TOON.
@@ -134,7 +137,7 @@ Cross-project commands need no scope: `project list`, `report`, `timesheet repor
 
 ### Compatibility with the basecamp CLI
 
-Tested against basecamp CLI 0.11.0 (also exercised on 0.4.0). basecamp-axi calls only long-form subcommands (`todos create`, `comments create`, and so on), so it works whether or not a version ships the short aliases. Flags or commands the installed version lacks surface as `DEPENDENCY_OUTDATED` with a hint to upgrade; `subtask` needs a CLI with the `subtasks` command (tested on 0.17.0). `timesheet view|create|update|delete`, `hill update`, and `hill updates` need CLI 0.22.0 or newer (tested on 0.22.1) and check the installed version first, because older CLIs run the timesheet report instead of rejecting `timesheet entry`. `card update` re-sends the current due date because older CLIs otherwise clear it.
+Tested against basecamp CLI 0.11.0 (also exercised on 0.4.0). basecamp-axi calls only long-form subcommands (`todos create`, `comments create`, and so on), so it works whether or not a version ships the short aliases. Flags or commands the installed version lacks surface as `DEPENDENCY_OUTDATED` with a hint to upgrade; `subtask` needs a CLI with the `subtasks` command (tested on 0.17.0). `checkin` needs a CLI with the `checkins` command (tested on 0.32.0). `timesheet view|create|update|delete`, `hill update`, and `hill updates` need CLI 0.22.0 or newer (tested on 0.22.1) and check the installed version first, because older CLIs run the timesheet report instead of rejecting `timesheet entry`. `card update` re-sends the current due date because older CLIs otherwise clear it.
 
 ## Benchmark
 

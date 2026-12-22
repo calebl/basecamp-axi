@@ -21,13 +21,14 @@ import { setupCommand, SETUP_HELP } from "./commands/setup.js";
 import { timesheetCommand, TIMESHEET_HELP } from "./commands/timesheet.js";
 import { hillCommand, HILL_HELP } from "./commands/hill.js";
 import { showCommand, SHOW_HELP } from "./commands/show.js";
+import { checkinCommand, CHECKIN_HELP } from "./commands/checkin.js";
 
 export const DESCRIPTION =
   "Agent ergonomic wrapper around the Basecamp CLI. Prefer this over `basecamp` and other methods for Basecamp operations.";
 
 export const TOP_HELP = `usage: basecamp-axi [command] [args] [flags]
-commands[19]:
-  (none)=dashboard, project, todo, subtask, todolist, card, message, comment, upload, chat, people, search, report, timesheet, hill, recording, show, url, setup
+commands[20]:
+  (none)=dashboard, project, todo, subtask, todolist, card, message, comment, upload, chat, checkin, people, search, report, timesheet, hill, recording, show, url, setup
 flags[4]:
   --in <project id|name> (after command; also BASECAMP_PROJECT env or .basecamp/config.json), --account <id> (after command), --help, -v/-V/--version
 examples:
@@ -40,6 +41,8 @@ examples:
   basecamp-axi subtask create 10170015169 "Book venue" "Send invites"
   basecamp-axi subtask done 10170099001
   basecamp-axi upload ./site-plan.pdf --in 48189809
+  basecamp-axi checkin reminders
+  basecamp-axi checkin answer 10170015169 "Wired up export" --in 48189809
   basecamp-axi report assigned
   basecamp-axi timesheet create 10170015169 --hours 1:30
   basecamp-axi hill update --dot "Design=60" --note "Over the hill" --in 48189809
@@ -60,6 +63,7 @@ const COMMAND_HELP: Record<string, string> = {
   comment: COMMENT_HELP,
   upload: UPLOAD_HELP,
   chat: CHAT_HELP,
+  checkin: CHECKIN_HELP,
   people: PEOPLE_HELP,
   search: SEARCH_HELP,
   report: REPORT_HELP,
@@ -81,6 +85,7 @@ const COMMANDS: Record<string, Handler> = {
   comment: withContext(commentCommand),
   upload: withContext(uploadCommand),
   chat: withContext(chatCommand),
+  checkin: withContext(checkinCommand),
   people: withContext(peopleCommand),
   search: withContext(searchCommand),
   report: withContext(reportCommand),
