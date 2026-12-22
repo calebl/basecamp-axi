@@ -103,7 +103,7 @@ Cross-project commands need no scope: `project list`, `report`, `timesheet repor
 | `todolist`  | list, create                                                           |
 | `card`      | list, columns, view, create, update, move                              |
 | `message`   | list, view, create                                                     |
-| `comment`   | list, create (flat: always on the parent recording)                    |
+| `comment`   | list, create (flat: always on the parent recording; `--attach <file>`) |
 | `upload`    | upload one file to the project's Docs & Files root                     |
 | `chat`      | list, messages, post                                                   |
 | `people`    | list, view, me                                                         |

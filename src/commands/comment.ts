@@ -1,5 +1,7 @@
 import { bc, asList } from "../basecamp.js";
-import { parseArgs, pickSub, requirePositional, str, int, type FlagSpec } from "../args.js";
+import { stat } from "node:fs/promises";
+import { parseArgs, pickSub, requirePositional, str, int, list as flagList, type FlagSpec } from "../args.js";
+import { AxiError } from "../errors.js";
 import { projectFlag, type CliContext } from "../context.js";
 import { countLine, renderDetail, renderHelp, renderList, renderOutput, type Row } from "../toon.js";
 import { htmlToText, preview, relativeTime } from "../text.js";
@@ -14,13 +16,15 @@ subcommands:
     --full                          Complete comment text instead of previews
   create <id|url> "<text>"          Add a comment (Markdown; @mentions supported)
     --body-file <path>              Read the text from a file instead
+    --attach <file>                 Attach a local file to the comment (repeatable)
 examples:
   basecamp-axi comment list 10170015169 --in 48189809
   basecamp-axi comment create 10170015169 "Shipped in commit abc123" --in 48189809
+  basecamp-axi comment create 10170015169 "Punch list attached" --attach ./punch-list.pdf --in 48189809
 `;
 
 const LIST_FLAGS: FlagSpec[] = [{ name: "--limit", alias: "-n", value: true }, { name: "--full" }];
-const CREATE_FLAGS: FlagSpec[] = [{ name: "--body-file", value: true }];
+const CREATE_FLAGS: FlagSpec[] = [{ name: "--body-file", value: true }, { name: "--attach", value: true, repeat: true }];
 
 export async function commentCommand(args: string[], ctx: CliContext | undefined): Promise<string> {
   const { sub, rest } = pickSub(args, ["list", "create"], "list", "comment");
@@ -64,7 +68,9 @@ async function create(args: string[], ctx: CliContext | undefined): Promise<stri
   const project = requireProject(ctx, "comment create");
   const text = await readBody(parsed.positionals[1], str(parsed, "--body-file"), "--body");
   if (!text || text.trim() === "") requirePositional(parsed, 1, "text", 'basecamp-axi comment create <id|url> "<text>" --in <project>');
-  const result = await bc<Row>(["comments", "create", id, text as string], { project, account: ctx?.account });
+  const attach = flagList(parsed, "--attach");
+  for (const file of attach) await requireLocalFile(file);
+  const result = await bc<Row>(["comments", "create", id, text as string, ...attach.flatMap((f) => ["--attach", f])], { project, account: ctx?.account });
   const c = result.data ?? {};
   return renderOutput([
     renderDetail("created", c, {
@@ -75,4 +81,9 @@ async function create(args: string[], ctx: CliContext | undefined): Promise<stri
       url: (x) => x.app_url,
     }),
   ]);
+}
+
+async function requireLocalFile(file: string): Promise<void> {
+  const info = await stat(file).catch(() => undefined);
+  if (!info?.isFile()) throw new AxiError(`Could not read ${file}`, "VALIDATION_ERROR", ["Check the path; it is resolved from the current directory"]);
 }

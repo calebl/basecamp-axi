@@ -170,9 +170,24 @@ test("upload of a missing local file is a usage error before any call", () => {
   assert.equal(calls.length, 0);
 });
 
-test("comment create rejects removed --attach before any call", () => {
-  const { status, calls } = run(["comment", "create", "123", "See attached", "--in", "99", "--attach", "a.png"], {});
+test("comment create passes each --attach file through to the CLI", () => {
+  const { stdout, status, calls } = run(
+    ["comment", "create", "123", "Punch list attached", "--in", "99", "--attach", "a.txt", "--attach", "b.txt"],
+    { "comments create": { ok: true, data: { id: 7, content: "<p>Punch list attached</p>" } } },
+    { "a.txt": "one", "b.txt": "two" },
+  );
+  assert.equal(status, 0);
+  assert.equal(calls.length, 1);
+  const args = calls[0]!;
+  assert.deepEqual(args.slice(0, 4), ["comments", "create", "123", "Punch list attached"]);
+  assert.deepEqual(args.slice(4, 8), ["--attach", "a.txt", "--attach", "b.txt"]);
+  assert.match(stdout, /created/);
+});
+
+test("comment create with a missing --attach file is a usage error before any call", () => {
+  const { stdout, status, calls } = run(["comment", "create", "123", "See attached", "--in", "99", "--attach", "nope.png"], {});
   assert.equal(status, 2);
+  assert.match(stdout, /Could not read nope.png/);
   assert.equal(calls.length, 0);
 });
 
